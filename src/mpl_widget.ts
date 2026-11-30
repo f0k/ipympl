@@ -128,12 +128,12 @@ export class MPLCanvasModel extends DOMWidgetModel {
     }
 
     send_initialization_message() {
-        if (this.ratio !== 1) {
-            this.send_message('set_dpi_ratio', { dpi_ratio: this.ratio });
-            this.send_message('set_device_pixel_ratio', {
-                device_pixel_ratio: this.ratio,
-            });
-        }
+        // Always send the ratio, even if it is 1: the figure may be shared
+        // with another frontend that set a different ratio before.
+        this.send_message('set_dpi_ratio', { dpi_ratio: this.ratio });
+        this.send_message('set_device_pixel_ratio', {
+            device_pixel_ratio: this.ratio,
+        });
 
         this.send_message('refresh');
         this.send_message('send_image_mode');
